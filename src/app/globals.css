@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root { color: #193932; background: #f5f6ef; font: 16px/1.55 system-ui,sans-serif; }
 header, main, [role=status] { max-width: 1160px; margin: auto; padding: 0 4%; }
@@ -13,11 +13,11 @@ h1,h2 { font-family:Georgia,serif; line-height:1.2; margin:.4em 0; }
 h1 { font-size:clamp(36px,5vw,56px); }
 h2 { font-size:26px; }
 p { color:#455e55; margin-bottom:16px; }
-button,summary,::file-selector-button { cursor:pointer; padding:8px 10px; }
-button,::file-selector-button { background:#e4ece3; border-radius:8px; }
-button:hover,summary:hover { background:#d3e2d4; color:#17382e; }
+button:not([data-slot="button"]),summary,::file-selector-button { cursor:pointer; padding:8px 10px; }
+button:not([data-slot="button"]),::file-selector-button { background:#e4ece3; border-radius:8px; }
+button:not([data-slot="button"]):hover,summary:hover { background:#d3e2d4; color:#17382e; }
 .primary,button[aria-pressed=true] { background:#155848; color:white; }
-button:disabled { cursor:default; opacity:.65; }
+button:not([data-slot="button"]):disabled { cursor:default; opacity:.65; }
 :focus-visible { outline:3px solid #b45610; outline-offset:3px; }
 nav,.actions { display:flex; gap:6px; flex-wrap:wrap; margin-block:16px; }
 .branch { border-top:1px solid #ced8cc; padding-block:12px; }

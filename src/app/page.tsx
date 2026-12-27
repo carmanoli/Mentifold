@@ -1,5 +1,7 @@
-﻿"use client";
+"use client";
 
+import { FolderPlus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {useEffect,useState} from "react";
 import {initial,type Vault,type Resource,type Assessment} from "@/knowledge/model";
 import {check,index,openFile,canPick,pick,type Source} from "@/sources/local";
@@ -108,8 +110,10 @@ export default function Page() {
         <aside inert={!!selected}>
           <h2>Partial Vaults</h2>
           <p>Each source stays in this browser.</p>
-          {canPick(browser) ? <button className="primary" onClick={()=>run(()=>add(true))}>
-            + Add Partial Vault</button> : <p>Folder access unavailable. Import files below.</p>}
+          {canPick(browser) ? <Button type="button" className="w-full" onClick={() => run(() => add(true))}>
+            <FolderPlus aria-hidden="true" className="size-5" />
+            Add Partial Vault
+          </Button> : <p>Folder access unavailable. Import files below.</p>}
           <label>Import & index local copies
             <input type="file" multiple onChange={event=>{
               const files=Array.from(event.target.files??[]);
