@@ -1,0 +1,40 @@
+﻿@import "tailwindcss";
+
+:root { color: #193932; background: #f5f6ef; font: 16px/1.55 system-ui,sans-serif; }
+header, main, [role=status] { max-width: 1160px; margin: auto; padding: 0 4%; }
+header { display:flex; align-items:center; justify-content:space-between; padding-block:24px; }
+header strong { font: bold 24px Georgia,serif; }
+header span,small { font-size: .8rem; color:#48635a; letter-spacing:.04em; }
+[role=status]:not(:empty) { padding-block:12px; background:#fff0c9; }
+main { display:grid; grid-template-columns: minmax(240px,30%) 1fr; gap:5%; padding-block:32px; }
+article,aside,fieldset { min-width:0; overflow-wrap:anywhere; }
+aside { border-right:1px solid #cdd8cd; padding-right:22px; }
+h1,h2 { font-family:Georgia,serif; line-height:1.2; margin:.4em 0; }
+h1 { font-size:clamp(36px,5vw,56px); }
+h2 { font-size:26px; }
+p { color:#455e55; margin-bottom:16px; }
+button,summary,::file-selector-button { cursor:pointer; padding:8px 10px; }
+button,::file-selector-button { background:#e4ece3; border-radius:8px; }
+button:hover,summary:hover { background:#d3e2d4; color:#17382e; }
+.primary,button[aria-pressed=true] { background:#155848; color:white; }
+button:disabled { cursor:default; opacity:.65; }
+:focus-visible { outline:3px solid #b45610; outline-offset:3px; }
+nav,.actions { display:flex; gap:6px; flex-wrap:wrap; margin-block:16px; }
+.branch { border-top:1px solid #ced8cc; padding-block:12px; }
+summary { font-weight:600; padding-left:0; }
+.manage,.actions { font-size:.875rem; font-weight:400; }
+ul { padding-left:12px; border-left:1px solid #ccdace; }
+.file { background:transparent; text-align:left; }
+.card { padding:clamp(16px,3vw,34px); background:white; border:1px solid #dde4db; border-radius:16px; margin-top:22px; }
+pre { white-space:pre-wrap; font:inherit; background:#f6f7f3; padding:16px; margin:16px 0; max-height:50vh; overflow:auto; }
+form { margin-top:28px; }
+label { display:block; font-size:.9rem; margin-block:14px; }
+input,textarea,select { display:block; width:100%; margin-top:4px; background:white; border:1px solid #8da49b; padding:8px; border-radius:6px; font-size:1rem; }
+input[type=file] { font-size:.8rem; padding:4px; }
+@media(max-width:740px) {
+  main { display:block; padding-top:0; }
+  aside { border:0; padding:0; margin-bottom:24px; }
+  aside[inert] { display:none; }
+  header span { font-size:.7rem; }
+  header strong { font-size:20px; }
+}
