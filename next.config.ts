@@ -4,6 +4,7 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 const nextConfig: NextConfig = {
   agentRules: false,
   output: "export",
+  basePath: "/Mentifold",
   turbopack: {
     rules: {
       "*.css": {
@@ -19,6 +20,7 @@ export default function configureNext(phase: string): NextConfig {
     return {
       ...nextConfig,
       output: undefined,
+      basePath: "",
       allowedDevOrigins: process.env.LEARNING_VAULT_DEV_ORIGINS?.split(",")
         .map((origin) => origin.trim())
         .filter(Boolean),
